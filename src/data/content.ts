@@ -45,8 +45,9 @@ export const projects: Project[] = [
       "Four-stage pipeline: planner, parallel researcher agents (asyncio), a streaming synthesizer and an LLM-as-judge evaluator.",
       "Typed contracts between agents with Pydantic v2; every finding carries a confidence score the writer uses to weigh evidence.",
       "Reports are scored for relevance, depth, factual grounding and actionability, so quality is measured rather than assumed.",
+      "Tuned for Groq's free tier: page fetches have hard deadlines and the researchers run on a smaller model with its own token quota, cutting a full run from 48–109 s to 13–19 s with no rate-limit stalls.",
     ],
-    stack: ["Python", "asyncio", "Pydantic v2", "Groq (GPT-OSS 120B)", "DuckDuckGo search", "trafilatura"],
+    stack: ["Python", "asyncio", "Pydantic v2", "Groq (GPT-OSS 120B and 20B)", "DuckDuckGo search", "trafilatura"],
     links: [{ label: "Code", href: "https://github.com/saketpol10/ResearchWiki" }],
     media: {
       kind: "terminal",
