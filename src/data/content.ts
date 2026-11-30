@@ -105,27 +105,6 @@ export const projects: Project[] = [
     media: { kind: "image", src: "/projects/offerscan.png", alt: "OfferScan landing page inviting you to paste a job offer for analysis" },
   },
   {
-    id: "continual-alignment",
-    name: "Continual Alignment",
-    area: "LLM fine-tuning research",
-    summary:
-      "When you align a language model in stages (first helpfulness, then safety, then coding), does each stage erase the last? This project measures that forgetting and tests ways to prevent it.",
-    points: [
-      "Sequential DPO fine-tuning with LoRA across three preference datasets, run as one reproducible pipeline.",
-      "Four strategies compared side by side: naive sequential training, experience replay, elastic weight consolidation and isolated adapters.",
-      "Every adapter is evaluated on every task to build a full results matrix, from which backward and forward transfer are computed.",
-    ],
-    stack: ["PyTorch", "Hugging Face TRL", "PEFT / LoRA", "DPO", "lm-evaluation-harness"],
-    status: "In progress: pipeline verified end to end, full experiments next",
-    links: [],
-    media: {
-      kind: "pipeline",
-      caption: "Three alignment stages, four ways to train through them",
-      stages: ["Base model", "Helpfulness", "Safety", "Coding"],
-      methods: ["Sequential", "Replay", "EWC", "Isolated adapters"],
-    },
-  },
-  {
     id: "datalens",
     name: "DataLens",
     area: "LLM-assisted analysis",
@@ -162,27 +141,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const research = {
-  title: "Context-aware scar segmentation in cardiac MRI",
-  org: "TU Eindhoven, Department of Mathematics and Computer Science",
-  dates: "July – October 2026",
-  question:
-    "Can neighbouring MRI slices help a model find scar tissue in the slice it is looking at?",
-  body: [
-    "Scar in late gadolinium enhancement (LGE) MRI is small, irregular and easy to confuse with bright blood. I adapted a context-aware U-Net–transformer from cine to LGE imaging and designed a centre-query attention block, in which the target slice reads from its two neighbours while only its own representation is updated.",
-    "I built the framework to train and evaluate 30 model variants on TU/e's GPU cluster across 165 patients and 1,585 slices, comparing initialisation, loss, augmentation and sampling choices, and reported every result with patient-bootstrap confidence intervals.",
-  ],
-  caveat:
-    "The best recipe also changes initialisation, loss and augmentation, so the gain is not attributed to attention alone.",
-  // Validation set: 98 scar-positive and 141 scar-negative slices.
-  metrics: [
-    { label: "Scar Dice", note: "higher is better", baseline: 0.509, best: 0.572, min: 0.4, max: 0.65, format: "dec" },
-    { label: "Scar-free slices with false scar", note: "lower is better", baseline: 38.3, best: 4.3, min: 0, max: 45, format: "pct" },
-    { label: "Scar burden error", note: "lower is better, percentage points", baseline: 4.56, best: 3.12, min: 2, max: 5.5, format: "pp" },
-  ],
-  series: { baseline: "U-Net baseline", best: "Best context model" },
-};
-
 export const publication = {
   title: "AyurSanvaad: A Multilingual Chatbot for Ayurvedic Consultation using LLMs",
   authors: "S. Pol, A. Malusare, T. Parchure, J. Narkhede, S. Yenishetti, L. Panat",
@@ -195,7 +153,7 @@ export const experience = [
     when: "Jul – Oct 2026",
     title: "Research Intern",
     org: "TU Eindhoven",
-    text: "Extended a multi-repository medical imaging codebase from cine to LGE cardiac MRI and ran 30 segmentation experiments on the HPC cluster (SLURM, GPUs). Wrote up the design choices and results in a technical report.",
+    text: "Worked on scar segmentation in late gadolinium enhancement (LGE) cardiac MRI. Extended a multi-repository medical imaging codebase from cine to LGE imaging, adapted a context-aware U-Net–transformer that uses neighbouring slices, and ran 30 segmentation experiments on the HPC cluster (SLURM, GPUs). Wrote up the design choices in a technical report.",
   },
   {
     when: "Aug 2024 – Jun 2025",

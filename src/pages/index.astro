@@ -3,11 +3,9 @@ import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import ProjectCase from "../components/ProjectCase.astro";
-import ResultsChart from "../components/ResultsChart.astro";
 import {
   profile,
   projects,
-  research,
   publication,
   experience,
   education,
@@ -28,30 +26,17 @@ const updated = new Date().toLocaleDateString("en-GB", { month: "long", year: "n
       <div class="wrap">
         <h2 class="section-title" id="work-title">Selected work</h2>
         <p class="section-lede">
-          Five projects across agents, retrieval, LLM products and fine-tuning research. Each one runs, and
+          Four projects across agents, retrieval and LLM products. Each one runs, and
           the live demos are checked before every update to this site.
         </p>
         {projects.map((project, i) => <ProjectCase project={project} flip={i % 2 === 1} />)}
       </div>
     </section>
 
-    <section class="section research" id="research" aria-labelledby="research-title">
+    <section class="section" id="publication" aria-labelledby="publication-title">
       <div class="wrap">
-        <h2 class="section-title" id="research-title">Research</h2>
-
-        <div class="research-grid">
-          <div class="research-copy">
-            <p class="meta">{research.org}, {research.dates}</p>
-            <h3>{research.title}</h3>
-            <p class="question">{research.question}</p>
-            {research.body.map((para) => <p class="para">{para}</p>)}
-            <p class="caveat">{research.caveat}</p>
-          </div>
-          <ResultsChart />
-        </div>
-
+        <h2 class="section-title" id="publication-title">Publication</h2>
         <div class="publication">
-          <h3>Publication</h3>
           <p class="pub-title"><a href={publication.href}>{publication.title}</a></p>
           <p class="pub-meta">{publication.authors}</p>
           <p class="pub-meta">{publication.venue}</p>
@@ -140,54 +125,10 @@ const updated = new Date().toLocaleDateString("en-GB", { month: "long", year: "n
 </Base>
 
 <style>
-  /* Research */
-  .research-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: start;
-  }
-
-  .meta {
-    color: var(--muted);
-    font-size: 0.9375rem;
-  }
-
-  .research-copy h3 {
-    font-size: var(--step-2);
-    margin-top: 0.5rem;
-  }
-
-  .question {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.3rem;
-    line-height: 1.45;
-    margin-top: 1.25rem;
-  }
-
-  .para {
-    margin-top: 1rem;
-    color: var(--muted);
-    max-width: var(--measure);
-  }
-
-  .caveat {
-    margin-top: 1.25rem;
-    font-size: 0.9375rem;
-    color: var(--muted);
-    padding-left: 0.85rem;
-    border-left: 2px solid var(--rule);
-  }
-
   .publication {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    padding-top: 2rem;
-    border-top: 1px solid var(--rule);
     max-width: var(--measure);
   }
 
-  .publication h3,
   .sub {
     font-family: var(--sans);
     font-size: 0.9375rem;
@@ -199,7 +140,6 @@ const updated = new Date().toLocaleDateString("en-GB", { month: "long", year: "n
     font-family: var(--serif);
     font-size: 1.3rem;
     line-height: 1.35;
-    margin-top: 0.75rem;
   }
 
   .pub-meta {
@@ -331,7 +271,6 @@ const updated = new Date().toLocaleDateString("en-GB", { month: "long", year: "n
   }
 
   @media (max-width: 860px) {
-    .research-grid,
     .timeline-grid,
     .about {
       grid-template-columns: minmax(0, 1fr);
