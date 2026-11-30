@@ -1,0 +1,345 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ProjectCase from "../components/ProjectCase.astro";
+import ResultsChart from "../components/ResultsChart.astro";
+import {
+  profile,
+  projects,
+  research,
+  publication,
+  experience,
+  education,
+  skills,
+  about,
+} from "../data/content";
+
+const updated = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+---
+
+<Base>
+  <Header />
+
+  <main id="main">
+    <Hero />
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="section-title" id="work-title">Selected work</h2>
+        <p class="section-lede">
+          Five projects across agents, retrieval, LLM products and fine-tuning research. Each one runs, and
+          the live demos are checked before every update to this site.
+        </p>
+        {projects.map((project, i) => <ProjectCase project={project} flip={i % 2 === 1} />)}
+      </div>
+    </section>
+
+    <section class="section research" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <h2 class="section-title" id="research-title">Research</h2>
+
+        <div class="research-grid">
+          <div class="research-copy">
+            <p class="meta">{research.org}, {research.dates}</p>
+            <h3>{research.title}</h3>
+            <p class="question">{research.question}</p>
+            {research.body.map((para) => <p class="para">{para}</p>)}
+            <p class="caveat">{research.caveat}</p>
+          </div>
+          <ResultsChart />
+        </div>
+
+        <div class="publication">
+          <h3>Publication</h3>
+          <p class="pub-title"><a href={publication.href}>{publication.title}</a></p>
+          <p class="pub-meta">{publication.authors}</p>
+          <p class="pub-meta">{publication.venue}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <h2 class="section-title" id="experience-title">Experience and education</h2>
+
+        <div class="timeline-grid">
+          <div>
+            <h3 class="sub">Experience</h3>
+            <ol class="timeline">
+              {experience.map((item) => (
+                <li>
+                  <p class="when">{item.when}</p>
+                  <div>
+                    <p class="what">{item.title}, {item.org}</p>
+                    <p class="detail">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="sub">Education</h3>
+            <ol class="timeline">
+              {education.map((item) => (
+                <li>
+                  <p class="when">{item.when}</p>
+                  <div>
+                    <p class="what">{item.title}</p>
+                    <p class="detail">{item.org}. {item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <h3 class="sub skills-title">Skills</h3>
+            <dl class="skills">
+              {skills.map((s) => (
+                <div>
+                  <dt>{s.group}</dt>
+                  <dd>{s.items}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about">
+        <h2 class="section-title" id="about-title">About</h2>
+        <div class="about-copy">
+          {about.body.map((para) => <p>{para}</p>)}
+          <p class="learning">{about.learning}</p>
+          <p class="outside">{about.outside}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 class="section-title" id="contact-title">Let's talk</h2>
+        <p class="contact-lede">
+          {profile.availability[0]} {profile.availability[1]} The quickest way to reach me is email.
+        </p>
+        <p class="contact-email"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <ul class="contact-links">
+          <li><a href={profile.linkedin}>LinkedIn</a></li>
+          <li><a href={profile.github}>GitHub</a></li>
+          <li><a href={profile.resume} download>Resume (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Built with Astro and hosted on Vercel. Last updated {updated}.</p>
+  </footer>
+</Base>
+
+<style>
+  /* Research */
+  .research-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .research-copy h3 {
+    font-size: var(--step-2);
+    margin-top: 0.5rem;
+  }
+
+  .question {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.45;
+    margin-top: 1.25rem;
+  }
+
+  .para {
+    margin-top: 1rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .caveat {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--rule);
+  }
+
+  .publication {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    max-width: var(--measure);
+  }
+
+  .publication h3,
+  .sub {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    line-height: 1.35;
+    margin-top: 0.75rem;
+  }
+
+  .pub-meta {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Timeline */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .when {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .what {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  .detail {
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+
+  .skills-title {
+    margin-top: 2.5rem;
+  }
+
+  .skills {
+    margin: 1rem 0 0;
+  }
+
+  .skills div {
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .skills dt {
+    font-weight: 500;
+  }
+
+  .skills dd {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+  }
+
+  /* About */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .about-copy {
+    display: grid;
+    gap: 1.1rem;
+    max-width: var(--measure);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  .learning,
+  .outside {
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    color: var(--muted);
+  }
+
+  .learning {
+    margin-top: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Contact */
+  .contact-lede {
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .contact-email {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
+    margin-top: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-email a {
+    text-decoration-thickness: 1px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+
+  .footer {
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 860px) {
+    .research-grid,
+    .timeline-grid,
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .timeline li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+  }
+</style>

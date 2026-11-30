@@ -1,0 +1,249 @@
+---
+import type { Project } from "../data/content";
+
+interface Props {
+  project: Project;
+  flip?: boolean;
+}
+
+const { project, flip = false } = Astro.props;
+const { media } = project;
+const live = project.links.find((l) => l.label === "Live demo");
+---
+
+<article class:list={["case", { flip }]} id={project.id} aria-labelledby={`${project.id}-title`}>
+  <div class="copy">
+    <p class="area">{project.area}</p>
+    <h3 id={`${project.id}-title`}>{project.name}</h3>
+    <p class="summary">{project.summary}</p>
+
+    <ul class="points">
+      {project.points.map((point) => <li>{point}</li>)}
+    </ul>
+
+    <p class="stack"><span class="visually-hidden">Built with: </span>{project.stack.join(", ")}</p>
+
+    {project.status && <p class="status">{project.status}</p>}
+
+    {project.links.length > 0 && (
+      <p class="links">
+        {project.links.map((link) => (
+          <a
+            class:list={["button", link === live ? "button-primary" : "button-quiet"]}
+            href={link.href}
+            target="_blank"
+            rel="noopener"
+          >
+            {link.label === "Code" ? "Read the code" : "Try the live demo"}
+          </a>
+        ))}
+      </p>
+    )}
+  </div>
+
+  <figure class="media">
+    {media.kind === "image" && (
+      <img src={media.src} alt={media.alt} width="1440" height="900" loading="lazy" decoding="async" />
+    )}
+
+    {media.kind === "terminal" && (
+      <>
+        <pre class="terminal" tabindex="0" aria-label={`${project.name} terminal output`}><code>{media.lines.join("\n")}</code></pre>
+        <figcaption>{media.caption}</figcaption>
+      </>
+    )}
+
+    {media.kind === "pipeline" && (
+      <>
+        <div class="pipeline">
+          <ol class="stages">
+            {media.stages.map((stage, i) => (
+              <li class:list={{ base: i === 0 }}>{stage}</li>
+            ))}
+          </ol>
+          <ul class="methods" aria-label="Training strategies compared">
+            {media.methods.map((method) => <li>{method}</li>)}
+          </ul>
+        </div>
+        <figcaption>{media.caption}</figcaption>
+      </>
+    )}
+  </figure>
+</article>
+
+<style>
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .case + .case {
+    border-top: 1px solid var(--rule);
+  }
+
+  .flip .copy {
+    order: 2;
+  }
+
+  .area {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  h3 {
+    font-size: var(--step-2);
+    margin-top: 0.35rem;
+  }
+
+  .summary {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin-top: 1rem;
+  }
+
+  .points {
+    margin: 1.5rem 0 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.6rem;
+    color: var(--muted);
+  }
+
+  .points li::marker {
+    color: var(--accent);
+  }
+
+  .stack {
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+
+  .status {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--chart-baseline);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .media {
+    margin: 0;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .media img {
+    width: 100%;
+    border-radius: var(--radius-media);
+    border: 1px solid var(--rule);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .terminal {
+    margin: 0;
+    padding: 1.5rem 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-media);
+    font: 0.875rem/1.65 var(--mono);
+    color: var(--ink);
+    overflow-x: auto;
+  }
+
+  .pipeline {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-media);
+  }
+
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: stage;
+  }
+
+  .stages li {
+    position: relative;
+    padding: 0.9rem 0.75rem;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--accent) 10%, var(--surface));
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .stages li.base {
+    background: transparent;
+    border: 1px dashed var(--rule);
+    color: var(--muted);
+  }
+
+  .stages li:not(.base)::before {
+    counter-increment: stage;
+    content: "Stage " counter(stage);
+    display: block;
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .methods li {
+    font-size: 0.9375rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+  }
+
+  @media (max-width: 860px) {
+    .case {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flip .copy {
+      order: 0;
+    }
+
+    .media {
+      position: static;
+    }
+
+    .terminal {
+      font-size: 0.75rem;
+      padding: 1.1rem 1.25rem;
+    }
+
+  }
+</style>
