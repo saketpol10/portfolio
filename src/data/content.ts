@@ -79,11 +79,13 @@ export const projects: Project[] = [
     points: [
       "Indexing pipeline: fetches a repo through the GitHub API, splits code with language-aware chunkers and embeds it into Qdrant.",
       "Repo-scoped retrieval: questions are embedded at query time and the top five chunks, plus chat history, ground the answer.",
-      "Answers stream token by token over server-sent events; FastAPI backend with JWT auth and PostgreSQL, Next.js frontend, CI/CD on GitHub Actions.",
+      "Answers stream token by token over server-sent events. FastAPI backend with JWT auth runs as a Vercel Python function with Neon Postgres; Next.js frontend deployed through GitHub Actions.",
     ],
-    stack: ["FastAPI", "PostgreSQL", "Qdrant", "sentence-transformers", "Groq (GPT-OSS 120B)", "Next.js", "TypeScript"],
-    status: "Backend being redeployed",
-    links: [{ label: "Code", href: "https://github.com/saketpol10/RepoSage" }],
+    stack: ["FastAPI", "PostgreSQL", "Qdrant", "FastEmbed", "Groq (GPT-OSS 120B)", "Next.js", "TypeScript", "Vercel"],
+    links: [
+      { label: "Live demo", href: "https://reposage-app.vercel.app" },
+      { label: "Code", href: "https://github.com/saketpol10/RepoSage" },
+    ],
     media: { kind: "image", src: "/projects/reposage.png", alt: "RepoSage landing page showing a question about authentication answered with file and line citations" },
   },
   {
