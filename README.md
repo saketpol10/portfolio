@@ -1,4 +1,4 @@
-# Saket Pol: personal website
+# Personal Website
 
 A single-page portfolio built with [Astro](https://astro.build). No client-side framework; the only JavaScript is the light/dark toggle.
 
