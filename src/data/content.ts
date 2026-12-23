@@ -7,7 +7,7 @@ export const profile = {
   intro:
     "I'm an MSc Computer Science & Engineering student at TU Eindhoven. I like taking an idea all the way to something people can use, and then checking that it actually holds up.",
   availability: [
-    "Open to thesis internships from March 2027",
+    "Open to thesis internships from February 2027",
     "and full-time roles from January 2028.",
   ],
   location: "Eindhoven, Netherlands",
